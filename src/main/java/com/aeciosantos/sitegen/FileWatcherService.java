@@ -29,6 +29,7 @@ public class FileWatcherService {
     new FsWatcher(paths.posts).start();
     new FsWatcher(paths.templates).start();
     new FsWatcher(paths.staticFiles).start();
+    new FsWatcher(paths.data).start();
   }
 
   public class FsWatcher extends Thread {

@@ -2,15 +2,13 @@ package com.aeciosantos.sitegen;
 
 import com.aeciosantos.sitegen.Config.ConfigPaths;
 import com.aeciosantos.sitegen.FileWatcherService.FileModifiedEvent;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import org.apache.commons.io.FileUtils;
 
 public class SiteGenerator {
@@ -38,6 +36,7 @@ public class SiteGenerator {
   public void processPages() throws IOException {
     List<Page> pages = Page.loadPages(paths.pages);
     List<Page> posts = Page.loadPages(paths.posts);
+    Map<String, Object> data = DataFiles.load(paths.data);
     pages.sort(Page.DESC);
     posts.sort(Page.DESC);
 
@@ -48,7 +47,7 @@ public class SiteGenerator {
 
     for (Page page : allPages) {
 
-      Context context = new Context(this.site, page, allPages, pages, posts);
+      Context context = new Context(this.site, page, allPages, pages, posts, data);
 
       String filename = page.permalink;
       if (page.permalink.endsWith("/")) {
@@ -59,9 +58,6 @@ public class SiteGenerator {
       System.out.println("Rendering page at: " + outputFilePath.toString());
       Files.createDirectories(outputFilePath.getParent());
       templates.renderPage(context, page, outputFilePath);
-
-      ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
-      mapper.enable(SerializationFeature.INDENT_OUTPUT);
     }
   }
 
@@ -79,7 +75,7 @@ public class SiteGenerator {
       processPages();
       System.out.printf("Done (took %d ms).\n\n", System.currentTimeMillis() - start);
     } catch (IOException e) {
-      System.err.println("Failed to generated web site for modified files.");
+      System.err.println("Failed to generate web site for modified files: " + e.getMessage());
     }
   }
 

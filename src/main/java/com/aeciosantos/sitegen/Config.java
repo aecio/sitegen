@@ -13,6 +13,7 @@ public class Config {
   public String posts_path = "src/posts";
   public String templates_path = "src/templates";
   public String static_path = "src/static";
+  public String data_path = "src/data";
   public String output_path = "output/";
   public String server_host = "127.0.0.1";
   public String base_url = null;
@@ -71,6 +72,7 @@ public class Config {
     public final Path pagesOutput;
     public final Path staticFiles;
     public final Path staticFilesOutput;
+    public final Path data;
 
     public ConfigPaths(Config config) {
       this.templates = Paths.get(config.templates_path);
@@ -79,6 +81,7 @@ public class Config {
       this.pagesOutput = Paths.get(config.output_path);
       this.staticFiles = Paths.get(config.static_path);
       this.staticFilesOutput = Paths.get(config.output_path, "static");
+      this.data = Paths.get(config.data_path);
     }
   }
 }
