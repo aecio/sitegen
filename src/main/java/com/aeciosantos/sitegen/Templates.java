@@ -65,6 +65,9 @@ public class Templates {
             mustache.renderToString(
                 context, page.content); // substitute variables even if using markdown template
         break;
+      case "html":
+        // plain HTML: content is used as is, without any template processing
+        break;
       default:
         System.err.println(
             "WARN: Template engine for internal page content not found: " + page.content_type);
