@@ -8,6 +8,8 @@
   templates folder
 - Pages with `content_type: html` are used as is, without a warning
 - Fixed the year shown in post dates at the end of December
+- Java 21 or newer is now required
+- Updated dependencies and upgraded the build to Gradle 9
 
 ## Version 0.4.0 - August 2020
 

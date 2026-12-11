@@ -1,13 +1,13 @@
 plugins {
     id 'java'
     id 'application'
-    id("com.diffplug.spotless") version "8.1.0"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 version = '0.5.0'
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_11
+    sourceCompatibility = JavaVersion.VERSION_21
 }
 
 application {
@@ -19,15 +19,15 @@ repositories {
 }
 
 dependencies {
-    implementation group: 'com.github.spullara.mustache.java', name: 'compiler', version: '0.9.14'
-    implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.21.0'
-    implementation group: 'com.fasterxml.jackson.dataformat', name: 'jackson-dataformat-yaml', version: '2.21.0'
-    implementation group: 'commons-io', name: 'commons-io', version: '2.21.0'
-    implementation group: 'io.undertow', name: 'undertow-core', version: '2.3.22.Final'
-    implementation group: 'com.google.guava', name: 'guava', version: '33.5.0-jre'
-    implementation group: 'org.commonmark', name: 'commonmark', version: '0.27.1'
-    implementation group: 'org.freemarker', name: 'freemarker', version: '2.3.34'
-    implementation group: 'info.picocli', name: 'picocli', version: '4.7.7'
+    implementation 'com.github.spullara.mustache.java:compiler:0.9.14'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.0'
+    implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.23.0'
+    implementation 'commons-io:commons-io:2.22.0'
+    implementation 'io.undertow:undertow-core:2.4.4.Final'
+    implementation 'com.google.guava:guava:33.8.0-jre'
+    implementation 'org.commonmark:commonmark:0.33.0'
+    implementation 'org.freemarker:freemarker:2.3.35'
+    implementation 'info.picocli:picocli:4.7.7'
 }
 
 test {
@@ -69,7 +69,7 @@ spotless {
         removeUnusedImports()
 
         // apply a specific flavor of google-java-format
-        googleJavaFormat('1.28.0')
+        googleJavaFormat('2.0.0')
 
         // fix formatting of type annotations
         formatAnnotations()
