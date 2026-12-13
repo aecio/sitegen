@@ -43,7 +43,7 @@ public class Page {
   public Map<String, Object> extra = new HashMap<>();
 
   public String getPublicationDay() {
-    return new SimpleDateFormat("MMMMM dd, YYYY").format(published_time);
+    return new SimpleDateFormat("MMMMM dd, yyyy").format(published_time);
   }
 
   public String getPublicationHour() {

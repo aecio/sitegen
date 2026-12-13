@@ -34,13 +34,12 @@ public class WebServer {
     final CountDownLatch latch = new CountDownLatch(1);
     Runtime.getRuntime()
         .addShutdownHook(
-            new Thread(
-                () -> {
-                  System.out.println("Shutting down...");
-                  server.stop();
-                  System.out.println("Server stopped.");
-                  latch.countDown(); // Release the main thread
-                }));
+            new Thread(() -> {
+              System.out.println("Shutting down...");
+              server.stop();
+              System.out.println("Server stopped.");
+              latch.countDown(); // Release the main thread
+            }));
     try {
       latch.await();
     } catch (InterruptedException e) {

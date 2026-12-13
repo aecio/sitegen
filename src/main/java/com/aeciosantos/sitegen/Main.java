@@ -1,6 +1,6 @@
 package com.aeciosantos.sitegen;
 
-import com.aeciosantos.sitegen.FileWatcherService.FileModifiedEvent;
+import com.aeciosantos.sitegen.FileWatcherService.FilesChangedEvent;
 import com.google.common.eventbus.EventBus;
 import com.google.common.eventbus.Subscribe;
 import picocli.CommandLine;
@@ -78,8 +78,8 @@ public class Main {
     }
 
     @Subscribe
-    public void handleFileModified(FileModifiedEvent event) {
-      generator.handleFileModified(event);
+    public void handleFilesChanged(FilesChangedEvent event) {
+      generator.handleFilesChanged(event);
     }
   }
 

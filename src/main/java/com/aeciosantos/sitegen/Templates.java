@@ -12,14 +12,15 @@ import java.util.Map;
 
 public class Templates {
 
-  private static MustacheRenderer mustache = new MustacheRenderer();
   private static MarkdownRenderer markdown = new MarkdownRenderer();
   private static FreemakerRenderer freemaker = new FreemakerRenderer();
 
-  private Map<String, String> templates;
+  private final Map<String, String> templates;
+  private final MustacheRenderer mustache;
 
-  public Templates(Map<String, String> templates) {
+  public Templates(Map<String, String> templates, Path templatesPath) {
     this.templates = templates;
+    this.mustache = new MustacheRenderer(templatesPath);
   }
 
   public static Templates load(Path templatesPath) {
@@ -32,7 +33,7 @@ public class Templates {
     System.out.println("Loading templates...");
     try {
       Map<String, String> templates = loadTemplateFiles(templatesPath);
-      return new Templates(templates);
+      return new Templates(templates, templatesPath);
     } catch (IOException e) {
       throw new RuntimeException("Failed to load templates.", e);
     }
@@ -42,6 +43,9 @@ public class Templates {
     DirectoryStream<Path> path = Files.newDirectoryStream(templatesPath);
     Map<String, String> templates = new HashMap<String, String>();
     for (Path file : path) {
+      if (!Files.isRegularFile(file)) {
+        continue;
+      }
       System.out.println("Loading template file: " + file.toString());
       byte[] template = Files.readAllBytes(file);
       templates.put(file.getFileName().toString(), new String(template));
@@ -64,6 +68,9 @@ public class Templates {
         page.content =
             mustache.renderToString(
                 context, page.content); // substitute variables even if using markdown template
+        break;
+      case "html":
+        // plain HTML: content is used as is, without any template processing
         break;
       default:
         System.err.println(
